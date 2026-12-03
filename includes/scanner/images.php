@@ -182,14 +182,15 @@ function media_insight_add_image_usage( &$results, $image_url, WP_Post $post, $s
 	}
 
 	$key            = $attachment_id ? 'attachment:' . absint( $attachment_id ) : 'url:' . $normalized_url;
-	$display_url    = $attachment_id ? wp_get_attachment_url( $attachment_id ) : $normalized_url;
-	$display_url    = $display_url ? $display_url : $normalized_url;
-	$filename       = basename( (string) wp_parse_url( $display_url, PHP_URL_PATH ) );
-	$thumbnail_url  = $attachment_id ? media_insight_get_attachment_preview_url( $attachment_id ) : esc_url_raw( $display_url );
-	$media_edit_url = $attachment_id ? media_insight_get_attachment_edit_url( $attachment_id ) : '';
-	$alt_text       = $attachment_id ? media_insight_get_attachment_alt_text( $attachment_id ) : '';
 
 	if ( ! isset( $results[ $key ] ) ) {
+		$display_url    = $attachment_id ? wp_get_attachment_url( $attachment_id ) : $normalized_url;
+		$display_url    = $display_url ? $display_url : $normalized_url;
+		$filename       = basename( (string) wp_parse_url( $display_url, PHP_URL_PATH ) );
+		$thumbnail_url  = $attachment_id ? media_insight_get_attachment_preview_url( $attachment_id ) : esc_url_raw( $display_url );
+		$media_edit_url = $attachment_id ? media_insight_get_attachment_edit_url( $attachment_id ) : '';
+		$alt_text       = $attachment_id ? media_insight_get_attachment_alt_text( $attachment_id ) : '';
+
 		$results[ $key ] = array(
 			'key'               => $key,
 			'attachment_id'     => $attachment_id ? absint( $attachment_id ) : 0,
